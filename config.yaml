@@ -1,0 +1,65 @@
+# Experiment configuration for experiments.py / main.ipynb
+# Every value used in the reported results lives here.
+
+dataset:
+  name: pathmnist        # MedMNIST dataset key (colon pathology, 9 tissue classes)
+  size: 28               # image resolution (28 = original MedMNIST)
+  root: data             
+
+seeds: [0, 1, 2]         # final experiments are repeated for each seed (mean +/- std)
+
+# Week-6 lab baseline (SimpleCNN): original recipe, NOT tuned
+lab_baseline:
+  lr: 0.001
+  epochs: 5
+  batch_size: 64
+
+model:
+  width: 32             # channels of the first conv block (doubles each block)
+  hidden: 128            # units of the hidden fully-connected layer
+
+train:
+  epochs: 25             # max epochs for final training
+  tune_epochs: 8         # epochs per run during hyperparameter search
+  batch_size: 128
+  weight_decay: 1.0e-4
+  patience: 5            # early stopping on validation NLL
+  augment: true          # random flips / 90-degree rotations (valid for histology)
+
+# Grid searched on the VALIDATION set only (test set is never used for selection).
+# Baseline: p = 0 and learning rate is searched.
+# Proposed: learning rate and dropout rate p are searched.
+tuning:
+  lr: [0.01, 0.001, 0.0001]
+  dropout: [0.1, 0.3, 0.5]
+  seed: 0                
+
+mc:
+  passes: 30             # stochastic forward passes at test time
+  passes_tuning: 10      # passes during tuning (cheaper)
+
+eval:
+  ece_bins: 15
+  coverages: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]   # selective-prediction levels
+
+gradcam:
+  n_per_group: 4         # examples per group (confident-correct / wrong / most uncertain)
+
+output:
+  results_dir: results
+  figures_dir: figures
+  models_dir: .          
+
+
+quick:
+  n_train: 4000
+  n_val: 1000
+  n_test: 1000
+  epochs: 2
+  lab_epochs: 1
+  tune_epochs: 1
+  seeds: [0]
+  lr: [0.001]
+  dropout: [0.3]
+  passes: 5
+  passes_tuning: 3
