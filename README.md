@@ -1,9 +1,13 @@
 # MC Dropout and Grad-CAM for Colon-Pathology Tissue Classification (PathMNIST)
 
 Student ID:c6039219 
+
 Name:Shreya Lingala
+
 Google Colab:https://colab.research.google.com/drive/1ki-TUkRh6Hp8vuuSHcCHOFjKvB6TAOa4?usp=sharing
+
 Data Set:https://medmnist.com/
+
 **Summary.** PathMNIST (9-class colon histology, test images from another hospital) a tuned CNN is better than Week-6 'SimpleCNN' baseline with an accuracy of 89.3% at test time compared to 81.2%. MC Dropout T=30 does not change accuracy at 89.5%, reduces ECE from 0.058 to 0.040, and decreases NLL from 0.550 to 0.502 while providing an error detection AUROC of 0.83 for mistake identification. When the model is limited to only 80% of its predictions being correct, its accuracy for those cases goes up to **95.7%**. MC Dropout has some advantages compared to a no-dropout CNN; it is much better than ECE, but there are also similarities between NLL, AUROC and selective prediction results due to randomness (3 seeds).
 
 ## Reproducibility
